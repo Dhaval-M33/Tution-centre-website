@@ -45,7 +45,7 @@ export function FounderSection() {
                   ) : (
                     <>
                       <img
-                        src="/assets/aistudio/image_b7302007.png"
+                        src="/founder.png"
                         alt={`${SITE.founderName}, Founder of ${SITE.businessName}`}
                         width={373}
                         height={465}
