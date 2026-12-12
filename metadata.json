@@ -1,0 +1,6 @@
+{
+  "name": "Batchline",
+  "description": "The Fee Reminder Fix for tuition and coaching centres in Mumbai. Automated WhatsApp fee reminders so you stop chasing dues by hand.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
