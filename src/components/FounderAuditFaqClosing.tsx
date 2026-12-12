@@ -13,6 +13,7 @@ import { AUDIT_CALL_TAKEAWAYS, FAQ_ITEMS, SITE } from '../data/siteContent';
 
 export function FounderSection() {
   const prefersReducedMotion = useReducedMotion();
+  const [founderPhotoFailed, setFounderPhotoFailed] = useState(false);
 
   return (
     <section className="bg-[#F4F2EC] text-[#0F2A22] py-16 sm:py-24 lg:py-28 border-t border-[#0F2A22]/10">
@@ -25,18 +26,48 @@ export function FounderSection() {
           className="rounded-[24px] bg-white p-6 sm:p-10 lg:p-12 border border-[#0F2A22]/8"
         >
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
-            {/* Large 4:5 logo mark tile in highlight colour */}
+            {/* Founder 4:5 portrait framed in highlight colour */}
             <div className="md:col-span-5 lg:col-span-4 flex justify-center md:justify-start">
-              <div className="w-full max-w-[260px] sm:max-w-[280px] aspect-[4/5] rounded-[24px] bg-[#C8F26B] flex flex-col items-center justify-center p-8 relative overflow-hidden">
-                <BrandMark
-                  className="w-36 h-36 sm:w-44 sm:h-44"
-                  tileBg="#C8F26B"
-                  glyphColor="#0F2A22"
-                  dotColor="#0F2A22"
-                />
-                <span className="mt-2 font-display font-bold text-lg tracking-[-0.03em] text-[#0F2A22]">
-                  {SITE.businessName}
-                </span>
+              <div className="w-full max-w-[260px] sm:max-w-[288px] aspect-[4/5] rounded-[26px] bg-[#C8F26B] p-1.5 relative">
+                <div className="w-full h-full rounded-[20px] overflow-hidden relative bg-[#0F2A22] flex flex-col items-center justify-center">
+                  {founderPhotoFailed ? (
+                    <div className="w-full h-full bg-[#C8F26B] flex flex-col items-center justify-center p-8">
+                      <BrandMark
+                        className="w-36 h-36 sm:w-44 sm:h-44"
+                        tileBg="#C8F26B"
+                        glyphColor="#0F2A22"
+                        dotColor="#0F2A22"
+                      />
+                      <span className="mt-2 font-display font-bold text-lg tracking-[-0.03em] text-[#0F2A22]">
+                        {SITE.businessName}
+                      </span>
+                    </div>
+                  ) : (
+                    <>
+                      <img
+                        src="/assets/aistudio/image_b7302007.png"
+                        alt={`${SITE.founderName}, Founder of ${SITE.businessName}`}
+                        width={373}
+                        height={465}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        onError={() => setFounderPhotoFailed(true)}
+                        className="w-full h-full object-cover object-[56%_top] scale-[1.04]"
+                      />
+                      <div className="absolute bottom-3 left-3 inline-flex items-center gap-2 rounded-full bg-[#0F2A22]/90 backdrop-blur-sm px-3 py-1.5 border border-[#F4F2EC]/15">
+                        <BrandMark
+                          className="w-5 h-5"
+                          tileBg="#C8F26B"
+                          glyphColor="#0F2A22"
+                          dotColor="#0F2A22"
+                        />
+                        <span className="font-display font-bold text-xs tracking-[-0.02em] text-[#F4F2EC]">
+                          {SITE.businessName}
+                        </span>
+                      </div>
+                    </>
+                  )}
+                </div>
               </div>
             </div>
 
